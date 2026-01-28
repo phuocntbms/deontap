@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đề Thi Thực Hành CSDL MySQL</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            background-color: #f9fafb;
+            color: #111827;
+        }
+        h1, h2, h3 {
+            color: #1f2937;
+        }
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+        }
+        h2 {
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+        h3 {
+            margin-top: 25px;
+            color: #2563eb;
+        }
+        .info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        .note {
+            background: #eff6ff;
+            border-left: 5px solid #2563eb;
+            padding: 12px;
+            margin-top: 15px;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-style: italic;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+
+<h1>KIỂM TRA THỰC HÀNH KẾT THÚC MÔN CSDL</h1>
+
+<div class="info">
+    <p><strong>Môn:</strong> Nhập môn CSDL MySQL</p>
+    <p><strong>Thời gian:</strong> 120 phút</p>
+    <p><strong>Chủ đề:</strong> Quản lý Khóa học & Học viên</p>
+</div>
+
+<div class="box">
+    <h2>YÊU CẦU CHUNG</h2>
+    <ul>
+        <li>Tạo GitHub repository theo cú pháp: <strong>[Tên lớp]_[HọTên]_[Mã đề]</strong></li>
+        <li>Công nghệ sử dụng: <strong>MySQL</strong></li>
+        <li>IDE: <strong>MySQL Workbench</strong></li>
+        <li>Lưu toàn bộ bài làm trong file <strong>final.sql</strong></li>
+        <li><strong>Không sử dụng AI, không sao chép bài</strong></li>
+    </ul>
+</div>
+
+<div class="box">
+    <h2>PHẦN 1: THIẾT KẾ CSDL & DỮ LIỆU (25 ĐIỂM)</h2>
+
+    <h3>1. Thiết kế CSDL (15 điểm)</h3>
+    <p>Thiết kế 5 bảng, đầy đủ khóa chính, khóa ngoại, CHECK, UNIQUE, DEFAULT.</p>
+
+    <ul>
+        <li><strong>Students:</strong> student_id, full_name, email (unique), phone, total_credits (>=0, default 0)</li>
+        <li><strong>Student_Profiles:</strong> profile_id, student_id, address, birthday, citizen_id (unique)</li>
+        <li><strong>Courses:</strong> course_id, course_name, fee (>0), duration_hours (>0), status</li>
+        <li><strong>Enrollments:</strong> enrollment_id, student_id, enrollment_date (default NOW), total_fee, status</li>
+        <li><strong>Course_Log:</strong> log_id, course_id, change_note, change_date</li>
+    </ul>
+
+    <h3>2. DML (10 điểm)</h3>
+    <ul>
+        <li>INSERT tối thiểu 5 bản ghi cho mỗi bảng</li>
+        <li>UPDATE cộng 10 tín chỉ cho học viên có tổng tiền Completed > 30.000.000</li>
+        <li>DELETE log trước năm 2023</li>
+    </ul>
+</div>
+
+<div class="box">
+    <h2>PHẦN 2: TRUY VẤN CƠ BẢN (15 ĐIỂM)</h2>
+    <ul>
+        <li>Lọc khóa học theo phí, thời lượng hoặc trạng thái</li>
+        <li>Lọc học viên theo email gmail và tín chỉ</li>
+        <li>Lấy 3 đơn đăng ký giá trị cao nhất (LIMIT + OFFSET)</li>
+    </ul>
+</div>
+
+<div class="box">
+    <h2>PHẦN 3: TRUY VẤN NÂNG CAO (20 ĐIỂM)</h2>
+    <ul>
+        <li>JOIN 3 bảng Students – Profiles – Enrollments</li>
+        <li>GROUP BY + HAVING tổng tiền Completed</li>
+        <li>Subquery tìm khóa học có học phí cao nhất đã phát sinh giao dịch</li>
+    </ul>
+</div>
+
+<div class="box">
+    <h2>PHẦN 4: INDEX & VIEW (10 ĐIỂM)</h2>
+    <ul>
+        <li>Tạo Composite Index (status, enrollment_date)</li>
+        <li>Tạo View thống kê số đơn và tổng tiền học</li>
+    </ul>
+</div>
+
+<div class="box">
+    <h2>PHẦN 5: TRIGGER (10 ĐIỂM)</h2>
+    <ul>
+        <li>Trigger ghi log khi đơn hoàn thành</li>
+        <li>Trigger cộng tín chỉ theo tổng tiền</li>
+    </ul>
+</div>
+
+<div class="box">
+    <h2>PHẦN 6: STORED PROCEDURE (20 ĐIỂM)</h2>
+    <ul>
+        <li>Procedure kiểm tra trạng thái khóa học</li>
+        <li>Procedure hủy đăng ký học an toàn (Transaction)</li>
+    </ul>
+</div>
+
+<div class="footer">
+    <p>— Chúc bạn làm bài tốt —</p>
+</div>
+
+</body>
+</html>
